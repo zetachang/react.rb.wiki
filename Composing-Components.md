@@ -59,3 +59,10 @@ class CommentBox
   end
 end
 ```
+
+Summary
+
+|Feature | React.js       | Reactive-Ruby           |
+| ------------- |:-------------| :-----|
+|HAML naming conventions      |  | when using HAML style class attributes underscores get translated to dashes |
+|invoking custom components | `<ComponentName...>` | `ComponentName`.  Note that module scoping is allowed, i.e. Foo::Bar::MyComponent.  Normal ruby scope lookup rules apply |
