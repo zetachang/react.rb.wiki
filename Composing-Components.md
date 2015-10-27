@@ -1,5 +1,6 @@
 Reactive Ruby composes components just like React.js...
 
+Javascript:
 ```javascript
 var CommentList = React.createClass({
   render: function() {
@@ -33,6 +34,7 @@ var CommentBox = React.createClass({
   }
 });
 ```
+Ruby
 ```ruby
 class CommentList
   include React::Component
@@ -54,7 +56,7 @@ class CommentBox
     div.comment_box do
       h1 { "Comments " }
       CommentList {}  # components rendered using their class names
-      CommentForm {} 
+      CommentForm {}  
     end
   end
 end
@@ -65,4 +67,4 @@ Summary
 |Feature | React.js       | Reactive-Ruby           |
 | ------------- |:-------------| :-----|
 |HAML naming conventions      |  | when using HAML style class attributes underscores get translated to dashes |
-|invoking custom components | `<ComponentName...>` | `ComponentName`.  Note that module scoping is allowed, i.e. Foo::Bar::MyComponent.  Normal ruby scope lookup rules apply |
+|invoking custom components | `<ComponentName...>` | `ComponentName`.  Note that module scoping is allowed, i.e. `Foo::Bar::MyComponent` would create an instance of the MyComponent class from the Bar module in the Foo module.  Normal ruby scope lookup rules apply |
