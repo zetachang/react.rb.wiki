@@ -40,8 +40,8 @@ Ruby
 ```ruby
 class Comment 
   include React::Component
-  define_state :author, type: String
-  define_state :comment, type: String
+  required_param :author, type: String
+  required_param :comment, type: String
   def render
     div.comment do
       h2.commentAuthor {author} # you could access author as params[:author]
@@ -60,3 +60,38 @@ class CommentList
   end
 end
 ```
+
+#####Optional Params
+
+Params can be declared optional by using the `optional_param` macro instead of `required_param`.   Default values are indicated by the `:default` keyword.  If no default value is given nil is assumed.  For example
+
+```ruby
+default_param :foo, default: "hello"
+```
+
+#####Array Types
+
+If you are passing an array of a specific type, you can enhance the type checking by using the [] notation in the type declaration. For example to declare a type as containing an array of strings:
+
+```ruby
+required_param :names, type: [String]
+```
+
+#####Passing Procs
+
+If you declare a param as type `Proc` the method created will be alias for you proc and you can call it directly.
+
+For example:
+
+```ruby
+required_param :notify, type: Proc
+# later during an event handler you might do
+  notify e.target.value # call back to the notify proc passing the event target value
+```
+
+#####Summary
+
+|Feature | React.js       | Reactive-Ruby           |
+| ------------- |:-------------| :-----|
+|passing props      | props appears as attributes in the JSX tag | params are passed with the other options to a component |
+|declaring props | passed in the propType attribute | use the `required_param` or `optional_param` class methods |
