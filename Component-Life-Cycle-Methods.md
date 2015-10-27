@@ -11,7 +11,7 @@ React has a number of callbacks that you can define to hook into the component l
 
 In addition between calls to `before_receive_props` and `before_update` the `needs_update?` method will be called if it is defined in the component class.  If this method returns a non-nil value then the component will update (be re-rendered) otherwise rendering will be skipped.  This is the equivalent of the react `shouldComponentUpdate` method.
 
-**Unlike** React, Reactive Ruby will assume that components **DO NOT** update unless state, or params are explicitly changed.  In react.js when an outer component re-renders, then all inner components will be re-rendered, and it is up to the component author to inspect the state, and param situation to determine if rendering should actually occur.  
+**Unlike** React, Reactive Ruby will assume that components **DO NOT** update unless state, or params are explicitly changed.  In react.js when an outer component re-renders, then all inner components will be re-rendered, and it is up to the component author to inspect the state, and param situation to determine if rendering should actually occur.  *This behavior is equivalent to using the React.js PureRenderMixin*
 
 In Reactive Ruby our experience has been it is much easier to write pure components (ones that only rerender when state or params explicitly change) because of method provided to update state.  If you need the standard React semantics simply define a should_update? method that always returns true.
 
