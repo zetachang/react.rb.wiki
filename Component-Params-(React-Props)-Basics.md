@@ -79,7 +79,7 @@ required_param :names, type: [String]
 
 #####Passing Procs
 
-If you declare a param as type `Proc` the method created will be alias for you proc and you can call it directly.
+If you declare a param as type `Proc` the method created will be an alias for your proc and you can call it directly.
 
 For example:
 
