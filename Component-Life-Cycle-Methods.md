@@ -9,8 +9,22 @@ React has a number of callbacks that you can define to hook into the component l
 | componentDidUpdate | after_update |  Invoked immediately after the component's updates are flushed to the DOM. This method is not called for the initial render.<br><br>Use this as an opportunity to operate on the DOM when the component has been updated. |
 | componentWillUnmount | before_unmount | Invoked immediately before a component is unmounted from the DOM.<br><br>Perform any necessary cleanup in this method, such as invalidating timers or cleaning up any DOM elements that were created in componentDidMount. |
 
-In addition between calls to before_receive_props and before_update the should_update? method will be called if it is defined in the component class.  If this method returns true then the component will update (be rerendered) otherwise rendering will be skipped.  This is the equivalent of the react shouldComponentUpdate method.
+In addition between calls to `before_receive_props` and `before_update` the `needs_update?` method will be called if it is defined in the component class.  If this method returns a non-nil value then the component will update (be re-rendered) otherwise rendering will be skipped.  This is the equivalent of the react `shouldComponentUpdate` method.
 
-**Unlike** React, Reactive Ruby will assume that components **DO NOT** update unless state, or params are explicitly changed.  In react.js when an outer component re-renders all inner components will be re-rendered, and it is up to the component author to inspect the state, and param situation to determine if rendering should actually occur.  
+**Unlike** React, Reactive Ruby will assume that components **DO NOT** update unless state, or params are explicitly changed.  In react.js when an outer component re-renders, then all inner components will be re-rendered, and it is up to the component author to inspect the state, and param situation to determine if rendering should actually occur.  
 
 In Reactive Ruby our experience has been it is much easier to write pure components (ones that only rerender when state or params explicitly change) because of method provided to update state.  If you need the standard React semantics simply define a should_update? method that always returns true.
+
+Syntactic Example:
+```ruby
+class FooBar
+  include React::Component
+  before_mount do # blocks may be attached directly to the macro
+     puts "I am about to be mounted"
+  end
+  after_mount :start_timers # the instances start_timer method will be called
+  def needs_update?
+    true # just go ahead and update
+  end
+end
+```
