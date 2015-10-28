@@ -1,4 +1,4 @@
-[Home]()
+[Home](https://github.com/zetachang/react.rb/wiki)
 
 [Mapping React.js to Reactive Ruby](Mapping-Reactive-Ruby-to-React.js)
 
