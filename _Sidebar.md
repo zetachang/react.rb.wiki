@@ -1,4 +1,4 @@
-[Home]()
+[Home](home)
 [Mapping React.js to Reactive Ruby](Mapping-Reactive-Ruby-to-React.js)
 [Composing Components](Composing-Components)
 [Rendering Strings](Rendering-Strings)
