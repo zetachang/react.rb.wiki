@@ -1,6 +1,6 @@
 In React.js components may be passed "props" when the enclosing component is rendered.  The same is true in Reactive-Record, but we use the term params (following Rails terminology.)  
 
-In React.js you access the props via the special variable `props` which returns an js object, likewise in Reactive Ruby you use the params method which returns a hash of the passed params.
+In React.js you access the props via the special variable `props` which returns a js object, likewise in Reactive Ruby you use the params method which returns a hash of the passed params.
 
 Like React.js you can declare which params you expect, but in Reactive Ruby you get many additional benefits to doing this.
 
